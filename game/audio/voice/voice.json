@@ -1,0 +1,384 @@
+{
+ "n01": {
+  "file": "n01.ogg",
+  "dur": 7.361,
+  "speech": [
+   0.04,
+   4.76
+  ],
+  "speaker": "narrator",
+  "jp": "かつて、天には……灯があった。",
+  "en": "Once, there was a light in the heavens.",
+  "under": 0.0
+ },
+ "s03": {
+  "file": "s03.ogg",
+  "dur": 10.813,
+  "speech": [
+   0.04,
+   9.311
+  ],
+  "speaker": "oldren",
+  "jp": "忘れるな、誓いの騎士。奴の翼が広がったら……退くな。前へ転がれ。",
+  "en": "Remember this, knight of the oath. When his wings spread... do not retreat. Roll toward him."
+ },
+ "b01": {
+  "file": "b01.ogg",
+  "dur": 7.632,
+  "speech": [
+   0.95,
+   4.703
+  ],
+  "speaker": "valzein",
+  "jp": "……まだ、祈る者がいるのか。",
+  "en": "...Does someone still pray?",
+  "under": -3.5
+ },
+ "b02": {
+  "file": "b02.ogg",
+  "dur": 13.466,
+  "speech": [
+   0.74,
+   10.513
+  ],
+  "speaker": "valzein",
+  "jp": "この灯は、誰にも渡さぬ。……私はもう、独りには戻らぬ。",
+  "en": "I yield this light to no one. ...I will not go back to being alone."
+ },
+ "b04": {
+  "file": "b04.ogg",
+  "dur": 10.47,
+  "speech": [
+   0.25,
+   8.51
+  ],
+  "speaker": "valzein",
+  "jp": "ああ……熱い……まだ、燃えているのか……私は……！",
+  "en": "Ah... it burns... Do I... still burn...!"
+ },
+ "b05": {
+  "file": "b05.ogg",
+  "dur": 8.758,
+  "speech": [
+   0.25,
+   6.739
+  ],
+  "speaker": "valzein",
+  "jp": "ならば共に堕ちよう！天も！灰も！貴様も！",
+  "en": "Then let us fall together! Heaven! Ash! And thee!",
+  "gain": 2.0
+ },
+ "b10": {
+  "file": "b10.ogg",
+  "dur": 3.024,
+  "speech": [
+   0.025,
+   1.076
+  ],
+  "speaker": "valzein",
+  "jp": "散れ！",
+  "en": "Scatter!",
+  "gain": 1.5
+ },
+ "b31": {
+  "file": "b31.ogg",
+  "dur": 11.502,
+  "speech": [
+   0.95,
+   8.455
+  ],
+  "speaker": "valzein",
+  "jp": "誓いの騎士よ……空は……まだ、そこにあるか……？",
+  "en": "Knight of the oath... the sky... is it still there...?"
+ },
+ "k02": {
+  "file": "k02.ogg",
+  "dur": 4.955,
+  "speech": [
+   0.04,
+   2.878
+  ],
+  "speaker": "cantor",
+  "jp": "灰に……還れ……。",
+  "en": "Return... to ash..."
+ },
+ "n02": {
+  "file": "n02.ogg",
+  "dur": 13.046,
+  "speech": [
+   0.04,
+   10.204
+  ],
+  "speaker": "narrator",
+  "jp": "熾天使ヴァルゼインが守りし、原初の灯。人はその温もりの下に生まれ、その下に死んだ。",
+  "en": "The Primal Light, kept by the seraph Valzein. Beneath its warmth men were born, and beneath it they died.",
+  "under": -2.5
+ },
+ "n03": {
+  "file": "n03.ogg",
+  "dur": 13.859,
+  "speech": [
+   0.04,
+   11.283
+  ],
+  "speaker": "narrator",
+  "jp": "だが、永き孤独は天使を蝕んだ。ヴァルゼインは灯を喰らい……空は、燃え落ちた。",
+  "en": "But long solitude gnaws even at angels. Valzein devoured the light... and the sky burned down.",
+  "under": -6.5
+ },
+ "n04": {
+  "file": "n04.ogg",
+  "dur": 10.0,
+  "speech": [
+   0.04,
+   7.482
+  ],
+  "speaker": "narrator",
+  "jp": "残されたのは、灰。そして、眠ることを許されぬ死者たち。",
+  "en": "All that remained was ash. And the dead, forbidden their sleep.",
+  "under": 0.0
+ },
+ "n05": {
+  "file": "n05.ogg",
+  "dur": 8.666,
+  "speech": [
+   0.04,
+   5.695
+  ],
+  "speaker": "narrator",
+  "jp": "鐘はもう鳴らぬ。祈りを聞く者も、もういない。",
+  "en": "The bells toll no more. There is no one left to hear a prayer.",
+  "under": 0.0
+ },
+ "n06": {
+  "file": "n06.ogg",
+  "dur": 10.065,
+  "speech": [
+   0.04,
+   7.167
+  ],
+  "speaker": "narrator",
+  "jp": "それでも……灰の底で、ひとつの誓いが、まだ燻っている。",
+  "en": "And yet, at the bottom of the ash, a single oath still smoulders.",
+  "under": 0.0
+ },
+ "n07": {
+  "file": "n07.ogg",
+  "dur": 8.873,
+  "speech": [
+   0.04,
+   5.963
+  ],
+  "speaker": "narrator",
+  "jp": "起きよ、誓いの騎士よ。……天を、堕とすのだ。",
+  "en": "Rise, knight of the oath. ...Bring down the heavens.",
+  "under": -6.0
+ },
+ "s01": {
+  "file": "s01.ogg",
+  "dur": 6.459,
+  "speech": [
+   0.25,
+   5.148
+  ],
+  "speaker": "oldren",
+  "jp": "……ほう。まだ灰に還らぬ者が、いたか。",
+  "en": "...Hm. So there is one yet who has not gone back to ash."
+ },
+ "s02": {
+  "file": "s02.ogg",
+  "dur": 9.363,
+  "speech": [
+   0.04,
+   8.12
+  ],
+  "speaker": "oldren",
+  "jp": "あの大聖堂を見ろ。奴は今もあそこで、喰らった灯を抱いて、泣いている。",
+  "en": "Look to the cathedral. He is up there still, clutching the light he swallowed. Weeping."
+ },
+ "s04": {
+  "file": "s04.ogg",
+  "dur": 8.29,
+  "speech": [
+   0.04,
+   7.086
+  ],
+  "speaker": "oldren",
+  "jp": "生きて戻れとは言わん。だが……灯を、頼む。",
+  "en": "I will not ask you to come back alive. But the light... I leave it to you."
+ },
+ "s05": {
+  "file": "s05.ogg",
+  "dur": 5.921,
+  "speech": [
+   0.04,
+   4.52
+  ],
+  "speaker": "oldren",
+  "jp": "行け。死者に、長話は似合わん。",
+  "en": "Go. Long talk ill suits the dead."
+ },
+ "s06": {
+  "file": "s06.ogg",
+  "dur": 8.168,
+  "speech": [
+   0.25,
+   6.866
+  ],
+  "speaker": "oldren",
+  "jp": "……暖かいな。ああ……これが、朝か。",
+  "en": "...It is warm. Ah... so this is morning."
+ },
+ "e01": {
+  "file": "e01.ogg",
+  "dur": 6.189,
+  "speech": [
+   0.04,
+   3.792
+  ],
+  "speaker": "narrator",
+  "jp": "灯は、天へと還った。",
+  "en": "The light returned to the heavens.",
+  "under": -5.0
+ },
+ "e02": {
+  "file": "e02.ogg",
+  "dur": 7.63,
+  "speech": [
+   0.04,
+   4.829
+  ],
+  "speaker": "narrator",
+  "jp": "名もなき騎士の誓いを、知る者はいない。",
+  "en": "No one lives who knows of the nameless knight's oath.",
+  "under": -14.5
+ },
+ "e03": {
+  "file": "e03.ogg",
+  "dur": 10.621,
+  "speech": [
+   0.04,
+   7.765
+  ],
+  "speaker": "narrator",
+  "jp": "だがその朝、灰の下から……ひとつの花が、咲いた。",
+  "en": "But that morning, from beneath the ash... a single flower bloomed.",
+  "under": -6.0
+ },
+ "b03": {
+  "file": "b03.ogg",
+  "dur": 6.556,
+  "speech": [
+   0.74,
+   3.687
+  ],
+  "speaker": "valzein",
+  "jp": "跪け、灰の子よ。",
+  "en": "Kneel, child of ash.",
+  "gain": 1.5
+ },
+ "b11": {
+  "file": "b11.ogg",
+  "dur": 3.25,
+  "speech": [
+   0.025,
+   1.147
+  ],
+  "speaker": "valzein",
+  "jp": "逃がさぬ！",
+  "en": "You shall not flee!",
+  "gain": 3.5
+ },
+ "b12": {
+  "file": "b12.ogg",
+  "dur": 2.911,
+  "speech": [
+   0.025,
+   0.853
+  ],
+  "speaker": "valzein",
+  "jp": "堕ちろ！",
+  "en": "Fall!",
+  "gain": 3.5
+ },
+ "b13": {
+  "file": "b13.ogg",
+  "dur": 2.742,
+  "speech": [
+   0.025,
+   0.772
+  ],
+  "speaker": "valzein",
+  "jp": "遅い。",
+  "en": "Too slow.",
+  "gain": 4.0
+ },
+ "b14": {
+  "file": "b14.ogg",
+  "dur": 3.861,
+  "speech": [
+   0.025,
+   1.92
+  ],
+  "speaker": "valzein",
+  "jp": "灰となれ！",
+  "en": "Become ash!",
+  "gain": 3.0
+ },
+ "b15": {
+  "file": "b15.ogg",
+  "dur": 3.049,
+  "speech": [
+   0.025,
+   1.141
+  ],
+  "speaker": "valzein",
+  "jp": "終わりだ！",
+  "en": "It ends!",
+  "gain": 4.0
+ },
+ "b16": {
+  "file": "b16.ogg",
+  "dur": 6.04,
+  "speech": [
+   0.04,
+   4.323
+  ],
+  "speaker": "valzein",
+  "jp": "癒えるな。苦しみが、長引くだけだ。",
+  "en": "Do not mend. It only draws out the suffering."
+ },
+ "b20": {
+  "file": "b20.ogg",
+  "dur": 8.053,
+  "speech": [
+   0.74,
+   5.033
+  ],
+  "speaker": "valzein",
+  "jp": "眠れ。……羨ましいことだ。",
+  "en": "Sleep. ...How I envy you."
+ },
+ "b30": {
+  "file": "b30.ogg",
+  "dur": 9.315,
+  "speech": [
+   0.95,
+   6.386
+  ],
+  "speaker": "valzein",
+  "jp": "……灯が……還っていく……。",
+  "en": "...The light... is going home..."
+ },
+ "k01": {
+  "file": "k01.ogg",
+  "dur": 5.009,
+  "speech": [
+   0.04,
+   3.071
+  ],
+  "speaker": "cantor",
+  "jp": "眠れぬのなら……来い……。",
+  "en": "If you cannot sleep... then come..."
+ }
+}

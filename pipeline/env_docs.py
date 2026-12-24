@@ -1,0 +1,60 @@
+"""Writes docs/ENVKIT.md and docs/CREDITS_environment.md. Sizes, triangles, nodes and collision are read from the GLB files."""
+import os,sys,json,glob; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from env_info import info,G
+from env_cfg import P
+from env_tex import SETS
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from env_paths import S; D=os.path.abspath(G+'../docs')+'/'
+# name: (snap, use)
+U=dict(
+cathedral=dict(cath_win=('8 x','nave wall bay, traceried window with broken leaded glass'),cath_win_b=('8 x','wall bay, tracery smashed, broken top'),cath_wall=('8 x','blind wall bay'),cath_ruin_a=('8 x','bay broken open down to the sill'),cath_ruin_b=('8 x','end of a wall: stepped break, high side at -X'),cath_arcade=('8 x','arch between two columns, sits at y 9-16 (origin on the floor)'),cath_arcade_b=('8 x','broken arcade, stump on the -X column'),vault_bay=('8 x 8','rib vault cell, springs at y 6; lift it as needed'),col_whole=('8','clustered column, 12 m, capital carries cath_arcade'),col_broken_a=('8','column broken at 7 m'),col_broken_b=('8','stump, 2.9 m'),col_base=('-','bare base'),col_capital=('-','fallen capital'),col_drums=('-','row of fallen drums, good cover / dodge obstacle'),col_respond=('8','half column against a wall (wall plane z = 0)'),buttress=('8','stepped buttress, wall plane z = 0, projects to +Z'),buttress_fly=('8','pier with flying arch; the arch reaches the wall 9 m behind, front +Z looks away from the church'),portal_main=('-','portal for the fog gate: opening 5.6 m wide, 10.05 m high, 4.4 m deep'),rose_ring=('-','free rose window ring, 9 m, stands on its rim'),front_center=('-','west wall with rose; door matches portal_main. Its back (-Z) is the inner nave face'),front_tower_l=('-','whole tower with spire, 76 m'),front_tower_r=('-','broken tower, 40 m')),
+ward=dict(ward_wall=('4 x','cloister / courtyard wall'),ward_win=('4 x','wall with open window, sill y 1.3'),ward_door=('4 x','walk-through arch'),ward_ruin_a=('4 x','stepped wall end, high side -X'),ward_ruin_b=('4 x','low broken wall with fallen stones'),ward_ruin_c=('4 x','window bay broken open'),ward_pier=('-','corner pier'),ward_cloister=('4 x','two-arch cloister bay'),ward_cloister_b=('4 x','destroyed cloister bay'),ramp_wall=('8 x','rampart: outer face +Z, walkway at y 5 behind the merlons'),ramp_wall_b=('8 x','rampart, merlons broken'),ramp_gate=('8 x','rampart with passage; gate_iron fits the opening'),ramp_tower=('-','round tower 9.8 m, 15 m high; closed, walkable platform at y 13, no door or inner stair'),bridge_span=('12 x','bridge deck y 0, runs along X, 6 m wide'),bridge_pier=('12 x','pier 26 m deep, top at y 0; place between spans (x = 6 + 12 n)'),bridge_ruin=('12 x','torn-off span stub, solid at -X'),balustrade=('4 x','parapet, 1.18 m'),balustrade_b=('4 x','broken parapet'),post_lantern=('-','lantern pillar for bridge heads; put a light at y 2.2'),stair_2=('2 x','rise 3.0, run 4.5, 2 m wide; climbs towards -Z'),stair_4=('4 x','rise 2.0, run 4.0; climbs towards -Z'),stair_8=('8 x','rise 2.0, run 4.0, monumental'),stair_cheek=('-','cheek wall for a 2 m rise'),stair_ruin=('4 x','stair with a missing corner')),
+floors=dict(floor_a=('4 x 4','flagstones, top y 0'),floor_b=('4 x 4','broken, stones missing, mud bed showing'),floor_c=('4 x 4','flagstones, some sunk or tilted'),floor_edge=('4 x 4','+Z edge ragged'),floor_ward=('4 x 4','thin cobble sheet, may be scaled'),floor_nave=('8 x 8','thin slab sheet for the arena, may be rotated by 90 degrees')),
+graves=dict(tomb_a=('-','cracked round headstone'),tomb_b=('-','pointed headstone on a base'),tomb_c=('-','shouldered headstone with mound'),tomb_d=('-','small leaning headstone'),tomb_e=('-','snapped headstone'),tomb_ledger=('-','sunken ledger slab'),cross_a=('-','flared stone cross on steps'),cross_b=('-','ringed cross'),cross_wood=('-','lashed wooden cross with mound'),sarcophagus=('-','chest tomb, lid askew'),coffin=('-','closed coffin; `coffin_lid` is a separate node'),grave_open=('-','opening scene. Cut a hole of 1.9 x 3.1 m in the terrain; the skirt covers up to 0.75 m of ragged border. Coffin floor at y -1.23'),fence_iron=('3 x','graveyard railing'),sword_stuck_a=('-','sword in the ground'),sword_stuck_b=('-','sword and snapped blade'),sword_field=('-','memorial of nine blades and two spears'),oathflame=('-','rest point. Markers `fx_flame`, `fx_ember`; heat = shader parameter `heat` of the ember material'),corpse_sit=('-','sitting skeleton, loot spot'),corpse_lie=('-','lying skeleton, head at -Z'),skull=('-','loose skull'),raven=('-','perched raven')),
+statues=dict(st_queen=('-','chained queen, Cathedral Steps'),st_angel=('-','mourning angel at Oathflame I'),st_mourner=('-','draped woman'),st_gargoyle=('-','crouching gargoyle, on piers and buttresses'),st_gargoyle_b=('-','prowling gargoyle'),st_cherub=('-','kneeling child angel for graves'),st_reaper=('-','hooded reaper'),pedestal=('-','plinth 1.2 m for every statue'),altar=('-','high altar')),
+nature=dict(tree_hanged=('-','broad hero tree, 10 m'),tree_gnarl_a=('-','tall bare tree'),tree_gnarl_b=('-','leaning tree'),tree_gnarl_c=('-','young tree, 4.4k tris'),tree_dead_a=('-','thick antler-like tree'),log_a=('-','fallen trunk'),stump_a=('-','stump'),roots_a=('-','root plate in a bank'),roots_b=('-','flat roots'),branches=('-','three loose branches'),brambles=('-','thorn runners'),grass_a=('-','dead grass, MultiMesh'),grass_b=('-','dead grass, wide'),grass_c=('-','dead grass, low'),grass_d=('-','reeds, 1 m'),rock_a=('-','craggy boulder'),rock_b=('-','split rock group'),rock_c=('-','flat boulder'),rock_d=('-','block'),rock_set_a=('-','boulder'),rock_set_b=('-','boulder'),rock_set_c=('-','boulder'),rock_set_d=('-','boulder'),rock_set_e=('-','boulder'),rock_set_f=('-','boulder'),cliff_a=('-','rock shelf, 22 m'),cliff_b=('-','cliff face, 10 m'),cliff_c=('-','cliff face, 8 m'),cliff_d=('-','ravine wall, 20 m'),gravel=('-','gravel heap')),
+props=dict(door_castle=('-','arched oak double door. Leaves `door_castle_l`, `door_castle_r`'),gate_iron=('-','shortcut gate. Leaves `gate_iron_l`, `gate_iron_r`'),portcullis=('-','raise the node by 3.4 m'),lever=('-','`lever_handle` turns about X, +35 to -35 degrees'),winch=('-','`winch_wheel` turns about X'),brazier=('-','iron fire basket'),brazier_stone=('-','large fire bowl'),torch_wall=('-','wall plane z = 0, basket towards +Z'),candles=('-','guttered candles'),candle_stand=('-','pricket stand, 7 candles'),candelabra=('-','five-arm candelabra'),candle_a=('-','single candle'),lantern=('-','hand lantern'),chandelier=('-','origin at the top ring, hangs to y -2.58'),banner_long=('-','origin at the pole; `banner_cloth` is a separate node'),banner_stand=('-','banner on a pole; `banner_cloth` separate'),chain_v=('2 y','hanging chain, origin at the top; stack every 2 m'),chain_sag=('4 x','sagging chain, ends at y 0'),pew=('-','church bench'),pew_b=('-','overturned bench'),cart=('-','cart'),well=('-','roofed well'),pillory=('-','pillory'),jar=('-','jar'),rubble_a=('-','rubble heap'),rubble_b=('-','rubble slope against a wall (wall at z -1.1)'),rubble_c=('-','scattered stones'),stones_s=('-','four single stones `stone_a` to `stone_d` for MultiMesh')),
+skyline=dict(sky_cath=('-','twin-spired cathedral, far vista'),sky_castle=('-','castle on its rock'),sky_spires=('-','cathedral, far')))
+
+TITLE=dict(cathedral='Cathedral',ward='Sunken Ward, ramparts, bridge, stairs',floors='Floors',graves='Graves, swords, shrine, remains',statues='Statues and altar',nature='Trees, grass, rocks, cliffs',props='Doors, gates, fire, cloth, furniture, rubble',skyline='Skyline')
+LIB=os.path.exists(G+'env')
+def fmt(v): return ' x '.join(f'{x:g}' for x in v)
+def colt(r):
+    c=r['col']
+    if not c: return NOCOL.get(r['name'],'none')
+    return ', '.join(f"{n} {k}" for k,n in c.items())
+NOCOL=dict(vault_bay='none (overhead)',grass_a='none',branches='none',brambles='none (box 1.4 x .6 x 2.4 if it should block)',roots_a='none (box 3.6 x 1.2 x 2.2 if it should block)',gravel='none (cylinder r 1.3, h .8)',corpse_sit='none (capsule r .3, h .9)',jar='1 convex')
+def table(cat):
+    L=['| Piece | Size x y z (m) | Origin / lowest y | Snap (m) | Tris | Collision | Use |','|---|---|---|---|---|---|---|']
+    for n,(snap,use) in U[cat].items():
+        f=f'{G}env/{n}.glb'; assert os.path.exists(f),n; r=info(f); lo=r['lo'][1]; org='base centre' if abs(lo)<.05 else f'ground level, y {lo:g}'
+        if n in('chandelier','chain_v','banner_long'): org='top centre'
+        elif n=='chain_sag': org='chain ends'
+        elif n=='torch_wall': org='wall plate'
+        elif n.startswith('bridge'): org='deck level'
+        elif n.startswith('floor'): org='walking surface'
+        ex=[a for a in r['nodes'] if a[0]!=n and not a[0].startswith('stone_')]; 
+        if len(ex)>4: ex=ex[:1]+[(ex[-1][0],ex[-1][1],0)]
+        node='; nodes '+', '.join(f"`{a[0]}` ({', '.join(f'{q:g}' for q in a[1])})" for a in ex) if ex else ''
+        L.append(f"| `{n}` | {fmt(r['size'])} | {org} | {snap} | {r['tris']} | {colt(r)} | {use}{node} |")
+    return '\n'.join(L)
+def main():
+    have={os.path.basename(f)[:-4] for f in glob.glob(G+'env/*.glb')}; doc={n for c in U.values() for n in c}; assert have==doc,(have^doc)
+    size=sum(os.path.getsize(os.path.join(a,f)) for d in('env','tex') for a,_,fs in os.walk(G+d) for f in fs)/1e6
+    s=open(os.path.dirname(os.path.abspath(__file__))+'/env_kit_head.txt',encoding='utf8').read().replace('@N@',str(len(have))).replace('@MB@',f'{size:.0f}')
+    for c in U: s+=f"\n## {TITLE[c]}\n\nContact sheet: `docs/env_{c}.jpg` (blue figure = 1.82 m).\n\n{table(c)}\n"
+    open(D+'ENVKIT.md','w',encoding='utf8',newline='\n').write(s)
+    tx=json.load(open(S+'/web_env/ph_tex.json',encoding='utf8')); md=json.load(open(S+'/web_env/ph_mod.json',encoding='utf8')); row=lambda j,k,u: f"| {j[k]['name']} | {', '.join(j[k]['authors'])} | CC0 1.0 | https://polyhaven.com/a/{k} | {u} |"
+    C=['# Credits - environment kit','','All third-party sources below are CC0 1.0 (public domain dedication); attribution is given as a courtesy. Everything in the world kit that is not listed (all architecture, tombs b to e, crosses b and wood, sarcophagus, coffin, grave, shrine, braziers, chains, banners and their device, swords, gnarled trees, grass, rubble, the trim / slab / glass / coal / banner texture sets, all utility textures, decals and flipbooks) was generated for this project by the scripts in `pipeline/env_*.py`.','','## Poly Haven textures (regraded to the ash palette)','','| Asset | Author | Licence | URL | Used as |','|---|---|---|---|---|']
+    use={}
+    for k,v in SETS.items(): use.setdefault(v[0],[]).append(k)
+    for k in('rock_boulder_dry','rock_surface'): use.setdefault(k,[]).append('stone')
+    C+=[row(tx,k,', '.join(f'`tex/{q}`' for q in v)) for k,v in sorted(use.items())]
+    C+=['','## Poly Haven models (decimated, rescaled, regraded)','','| Asset | Author | Licence | URL | Used as |','|---|---|---|---|---|']; ph={}; mi={}
+    for k,v in P.items(): b=os.path.basename(v['src']); (ph if b.endswith('.gltf') else mi).setdefault(b.rsplit('.',1)[0],[]).append(k)
+    alias={'castle-door':'large_castle_door','cast-iron-double-gate':'large_iron_gate'}
+    C+=[row(md,k,', '.join(f'`env/{q}`' for q in v)) for k,v in sorted(ph.items())]
+    C+=['','## Mint models (plinths removed, decimated, rescaled, regraded)','','Licence as printed on the download page of each model: CC0 1.0. The site names no individual authors.','','| Asset | Publisher | Licence | URL | Used as |','|---|---|---|---|---|']
+    for k,v in sorted(mi.items()):
+        a=alias.get(k); n=f" (node names identify it as Poly Haven `{a}`"+(f", {', '.join(md[a]['authors'])}" if a in md else '')+')' if a else ''; C.append(f"| {k} | Mint{n} | CC0 1.0 | https://mint.gg/free-3d-models/{k} | {', '.join(f'`env/{q}`' for q in v)} |")
+    open(D+'CREDITS_environment.md','w',encoding='utf8',newline='\n').write('\n'.join(C)+'\n'); print(len(have),'pieces',round(size),'MB')
+if __name__=='__main__': main()

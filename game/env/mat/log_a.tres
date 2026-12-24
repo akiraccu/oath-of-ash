@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" load_steps=7 format=3]
+
+[ext_resource type="Shader" path="res://env/kit.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://env/tex/log_a_d.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://env/tex/log_a_n.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://env/tex/log_a_orm.jpg" id="4"]
+[ext_resource type="Texture2D" path="res://tex/macro.jpg" id="5"]
+[ext_resource type="Texture2D" path="res://tex/ash_mask.jpg" id="6"]
+
+[resource]
+resource_name = "log_a"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/albedo_tex = ExtResource("2")
+shader_parameter/normal_tex = ExtResource("3")
+shader_parameter/orm_tex = ExtResource("4")
+shader_parameter/macro_tex = ExtResource("5")
+shader_parameter/ash_tex = ExtResource("6")
+shader_parameter/ash = 0.5
+shader_parameter/wear = 0.0
+shader_parameter/macro_strength = 0.25

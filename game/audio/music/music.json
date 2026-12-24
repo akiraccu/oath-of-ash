@@ -1,0 +1,166 @@
+{
+ "title": {
+  "file": "title.ogg",
+  "bpm": 60,
+  "beats_per_bar": 3,
+  "loop": true,
+  "loop_start": 9.0,
+  "loop_end": 131.0,
+  "lufs": -19.5,
+  "gain": 3.0,
+  "under": -6
+ },
+ "opening": {
+  "file": "opening.ogg",
+  "bpm": 60,
+  "beats_per_bar": 1,
+  "loop": false,
+  "loop_start": 0.0,
+  "loop_end": 78.5,
+  "lufs": -19.0,
+  "cues": {
+   "n01": 3.0,
+   "n02": 9.5,
+   "n03": 21.5,
+   "n04": 36.5,
+   "n05": 46.0,
+   "n06": 54.0,
+   "n07": 63.5,
+   "hit": 73.5
+  },
+  "gain": 1.0,
+  "under": -2.5
+ },
+ "explore": {
+  "file": "explore.ogg",
+  "bpm": 60,
+  "beats_per_bar": 1,
+  "loop": true,
+  "loop_start": 10.0,
+  "loop_end": 190.0,
+  "lufs": -22.0,
+  "gain": 3.0,
+  "under": -6
+ },
+ "oathflame": {
+  "file": "oathflame.ogg",
+  "bpm": 64,
+  "beats_per_bar": 3,
+  "loop": true,
+  "loop_start": 7.0,
+  "loop_end": 97.0,
+  "lufs": -22.0,
+  "gain": 2.5,
+  "under": -6.5
+ },
+ "boss_intro": {
+  "file": "boss_intro.ogg",
+  "bpm": 120,
+  "beats_per_bar": 3,
+  "loop": false,
+  "loop_start": 0.0,
+  "loop_end": 36.0,
+  "lufs": -17.0,
+  "cues": {
+   "wings": 22.1,
+   "pulse": 27.0,
+   "handover": 30.0
+  },
+  "next": "boss1",
+  "gain": 1.5,
+  "under": -7
+ },
+ "boss1": {
+  "file": "boss1.ogg",
+  "bpm": 120,
+  "beats_per_bar": 3,
+  "loop": true,
+  "loop_start": 9.0,
+  "loop_end": 159.0,
+  "lufs": -16.0,
+  "sections": {
+   "breath": 0,
+   "seraph": 12.0,
+   "vow_violin": 36.0,
+   "thirds": 60.0,
+   "heart": 84.0,
+   "together": 102.0,
+   "coda": 126.0
+  },
+  "gain": 1.5,
+  "under": -8
+ },
+ "phase2_intro": {
+  "file": "phase2_intro.ogg",
+  "bpm": 160,
+  "beats_per_bar": 4,
+  "loop": false,
+  "loop_start": 0.0,
+  "loop_end": 19.5,
+  "lufs": -16.5,
+  "cues": {
+   "burst": 0.0,
+   "hit": 12.0,
+   "handover": 13.5
+  },
+  "next": "boss2",
+  "gain": 1.0,
+  "under": -6.5
+ },
+ "boss2": {
+  "file": "boss2.ogg",
+  "bpm": 160,
+  "beats_per_bar": 4,
+  "loop": true,
+  "loop_start": 9.0,
+  "loop_end": 159.0,
+  "lufs": -15.5,
+  "sections": {
+   "fire": 0,
+   "seraph": 12.0,
+   "vow": 36.0,
+   "sighs": 60.0,
+   "eye": 84.0,
+   "everything": 102.0,
+   "embers": 138.0
+  },
+  "gain": 1.0,
+  "under": -12
+ },
+ "victory": {
+  "file": "victory.ogg",
+  "bpm": 60,
+  "beats_per_bar": 4,
+  "loop": false,
+  "loop_start": 0.0,
+  "loop_end": 27.0,
+  "lufs": -18.5,
+  "cues": {
+   "light_home": 11.8
+  },
+  "gain": 2.0,
+  "under": -8.5
+ },
+ "ending": {
+  "file": "ending.ogg",
+  "bpm": 60,
+  "beats_per_bar": 3,
+  "loop": false,
+  "loop_start": 0.0,
+  "loop_end": 76.0,
+  "lufs": -19.0,
+  "gain": 2.5,
+  "under": -8.5
+ },
+ "death": {
+  "file": "death.ogg",
+  "bpm": 60,
+  "beats_per_bar": 4,
+  "loop": false,
+  "loop_start": 0.0,
+  "loop_end": 7.6,
+  "lufs": -18.0,
+  "gain": 0.0,
+  "under": 0
+ }
+}

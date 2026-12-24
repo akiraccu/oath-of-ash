@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://env/ember.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://tex/coal_d.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://tex/coal_n.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://tex/coal_e.jpg" id="4"]
+[ext_resource type="Texture2D" path="res://tex/noise_rgba.png" id="5"]
+
+[resource]
+resource_name = "ember"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/albedo_tex = ExtResource("2")
+shader_parameter/normal_tex = ExtResource("3")
+shader_parameter/emit_tex = ExtResource("4")
+shader_parameter/noise_tex = ExtResource("5")

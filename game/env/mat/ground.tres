@@ -1,0 +1,34 @@
+[gd_resource type="ShaderMaterial" load_steps=15 format=3]
+
+[ext_resource type="Shader" path="res://env/ground.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://tex/macro.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://tex/soil_d.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://tex/soil_n.jpg" id="4"]
+[ext_resource type="Texture2D" path="res://tex/soil_h.jpg" id="5"]
+[ext_resource type="Texture2D" path="res://tex/ash_d.jpg" id="6"]
+[ext_resource type="Texture2D" path="res://tex/ash_n.jpg" id="7"]
+[ext_resource type="Texture2D" path="res://tex/ash_h.jpg" id="8"]
+[ext_resource type="Texture2D" path="res://tex/cobble_d.jpg" id="9"]
+[ext_resource type="Texture2D" path="res://tex/cobble_n.jpg" id="10"]
+[ext_resource type="Texture2D" path="res://tex/cobble_h.jpg" id="11"]
+[ext_resource type="Texture2D" path="res://tex/mud_d.jpg" id="12"]
+[ext_resource type="Texture2D" path="res://tex/mud_n.jpg" id="13"]
+[ext_resource type="Texture2D" path="res://tex/mud_h.jpg" id="14"]
+
+[resource]
+resource_name = "ground"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/macro_tex = ExtResource("2")
+shader_parameter/soil_d = ExtResource("3")
+shader_parameter/soil_n = ExtResource("4")
+shader_parameter/soil_h = ExtResource("5")
+shader_parameter/ash_d = ExtResource("6")
+shader_parameter/ash_n = ExtResource("7")
+shader_parameter/ash_h = ExtResource("8")
+shader_parameter/path_d = ExtResource("9")
+shader_parameter/path_n = ExtResource("10")
+shader_parameter/path_h = ExtResource("11")
+shader_parameter/mud_d = ExtResource("12")
+shader_parameter/mud_n = ExtResource("13")
+shader_parameter/mud_h = ExtResource("14")

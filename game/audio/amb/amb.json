@@ -1,0 +1,37 @@
+{
+ "wind_night": {
+  "file": "wind_night.ogg",
+  "loop_start": 0.0,
+  "loop_end": 48.0,
+  "lufs": -27,
+  "gain": 3.5
+ },
+ "ravine_wind": {
+  "file": "ravine_wind.ogg",
+  "loop_start": 0.0,
+  "loop_end": 56.0,
+  "lufs": -26,
+  "gain": 3.5
+ },
+ "water_drip": {
+  "file": "water_drip.ogg",
+  "loop_start": 0.0,
+  "loop_end": 44.0,
+  "lufs": -31,
+  "gain": 3.5
+ },
+ "ember_crackle": {
+  "file": "ember_crackle.ogg",
+  "loop_start": 0.0,
+  "loop_end": 36.0,
+  "lufs": -30,
+  "gain": 3.5
+ },
+ "cathedral_hum": {
+  "file": "cathedral_hum.ogg",
+  "loop_start": 0.0,
+  "loop_end": 60.0,
+  "lufs": -29,
+  "gain": 3.5
+ }
+}

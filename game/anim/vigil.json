@@ -1,0 +1,18 @@
+{
+ "idle": {"len": 4.0, "loop": true, "root": [0.0, 0.0]},
+ "walk": {"len": 1.4, "loop": true, "root": [0.0, 0.0], "speed": 1.0, "steps": [0.0, 0.7], "dir": [0.0, 1.0]},
+ "run": {"len": 0.867, "loop": true, "root": [0.0, 0.0], "speed": 4.44, "steps": [0.0, 0.467], "dir": [-0.0, 1.0]},
+ "strafe_l": {"len": 1.3, "loop": true, "root": [0.0, 0.0], "speed": 0.61, "steps": [0.0, 0.65], "dir": [0.99, 0.08]},
+ "strafe_r": {"len": 1.3, "loop": true, "root": [0.0, 0.0], "speed": 0.61, "steps": [0.0, 0.65], "dir": [-1.0, 0.07]},
+ "walk_b": {"len": 1.4, "loop": true, "root": [0.0, 0.0], "speed": 0.84, "steps": [0.0, 0.817], "dir": [0.0, -1.0]},
+ "a_sweep": {"len": 2.367, "loop": false, "root": [0.0, 0.6], "hyper": [0.798, 1.319], "cancel": 1.968, "steps": [1.053, 1.578], "track": [[0.0, 0.858, 200], [0.858, 1.019, 60]], "hit": [[1.05, 1.313, "weapon"]], "swoosh": [1.02]},
+ "a_thrust": {"len": 2.45, "loop": false, "root": [0.0, 1.05], "hit": [[1.16, 1.38, "weapon"]], "swoosh": [1.14], "hyper": [1.0, 1.4], "cancel": 1.95, "steps": [0.32, 1.28, 2.08, 2.28], "track": [[0.0, 1.06, 180]]},
+ "a_combo": {"len": 3.633, "loop": false, "root": [0.0, 1.26], "hyper": [0.42, 2.483], "cancel": 3.133, "steps": [0.57, 1.171, 2.273, 3.063], "fx": [{"t": 2.383, "id": "slam"}], "track": [[0.0, 0.42, 220], [0.822, 1.022, 160], [1.446, 2.026, 180]], "hit": [[0.45, 0.747, "weapon"], [1.022, 1.263, "weapon"], [2.183, 2.38, "weapon"]], "swoosh": [0.42, 0.992, 2.153]},
+ "a_slam": {"len": 2.983, "loop": false, "root": [0.0, 0.48], "hyper": [0.999, 1.634], "cancel": 2.484, "steps": [1.366, 2.474], "fx": [{"t": 1.475, "id": "slam"}], "track": [[0.0, 1.119, 160]], "hit": [[1.283, 1.463, "weapon"]], "swoosh": [1.253]},
+ "a_butt": {"len": 1.05, "loop": false, "root": [0.0, 0.32], "hit": [[0.2, 0.36, "foot_r"]], "swoosh": [0.17], "cancel": 0.72, "steps": [0.67, 0.84], "track": [[0, 0.16, 300]]},
+ "hit": {"len": 0.617, "loop": false, "root": [0.0, -0.14], "cancel": 0.45, "steps": [0.24, 0.48]},
+ "stagger": {"len": 1.45, "loop": false, "root": [0.0, -0.55], "cancel": 1.2, "steps": [0.48, 0.25, 1.34, 1.2], "fx": [{"t": 0.51, "id": "butt_strike"}]},
+ "parried": {"len": 1.967, "loop": false, "root": [0.0, -0.5], "cancel": 1.568, "steps": [0.321, 0.58, 1.438, 1.677], "fx": [{"t": 0.7, "id": "blade_scrape"}]},
+ "death": {"len": 2.9, "loop": false, "root": [0.0, -0.2], "steps": [1.3, 0.5], "fx": [{"t": 0.73, "id": "butt_strike"}, {"t": 0.98, "id": "kneel"}, {"t": 1.3, "id": "kneel"}, {"t": 2.05, "id": "last_breath"}]},
+ "taunt": {"len": 2.6, "loop": false, "root": [0.0, 0.0], "cancel": 2.2, "steps": [0.42, 0.62, 2.26, 2.1], "fx": [{"t": 0.65, "id": "butt_strike"}, {"t": 1.0, "id": "fist_chest"}]}
+}

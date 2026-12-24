@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://env/banner.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://tex/banner_b_d.png" id="2"]
+[ext_resource type="Texture2D" path="res://tex/banner_n.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://tex/noise_rgba.png" id="4"]
+
+[resource]
+resource_name = "banner_b"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/albedo_tex = ExtResource("2")
+shader_parameter/normal_tex = ExtResource("3")
+shader_parameter/noise_tex = ExtResource("4")

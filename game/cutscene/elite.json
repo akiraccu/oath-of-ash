@@ -1,0 +1,10 @@
+{
+ "file": "elite.ogg",
+ "bpm": 96,
+ "beats_per_bar": 3,
+ "loop": true,
+ "loop_start": 7.5,
+ "loop_end": 67.5,
+ "lufs": -19.5,
+ "gain": 1.5
+}

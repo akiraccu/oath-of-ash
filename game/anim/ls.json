@@ -1,0 +1,21 @@
+{
+"ls_l1": {"len": 1.183, "loop": false, "root": [0.0, 0.889], "hit": [[0.36, 0.51, "weapon"]], "combo": [0.5, 0.86], "cancel": 0.74, "steps": [0.33, 0.94], "swoosh": [0.35]},
+"ls_l2": {"len": 1.2, "loop": false, "root": [0.0, 0.551], "hit": [[0.3, 0.49, "weapon"]], "combo": [0.52, 0.86], "cancel": 0.76, "steps": [0.3, 1.0], "swoosh": [0.31], "after": ["ls_l1", 0.6]},
+"ls_l3": {"len": 1.367, "loop": false, "root": [0.0, 0.842], "hit": [[0.43, 0.58, "weapon"]], "combo": [0.72, 1.0], "cancel": 0.9, "steps": [0.43, 0.58, 1.1], "swoosh": [0.44], "after": ["ls_l2", 0.6]},
+"ls_h_charge": {"len": 0.45, "loop": false, "root": [0.0, 0.0], "steps": [0.3], "hold": true},
+"ls_h_hold": {"len": 1.2, "loop": true, "root": [0.0, 0.0], "after": ["ls_h_charge", 0.45]},
+"ls_h_rel": {"len": 1.5, "loop": false, "root": [0.0, 1.607], "hit": [[0.33, 0.49, "weapon"]], "combo": [0.72, 1.16], "cancel": 1.004, "steps": [0.24, 0.44, 1.238], "swoosh": [0.34], "fx": [{"t": 0.45, "id": "stomp"}], "after": ["ls_h_hold", 0]},
+"ls_run": {"len": 1.25, "loop": false, "root": [0.0, 2.509], "hit": [[0.33, 0.5, "weapon"]], "combo": [0.62, 0.95], "cancel": 0.82, "steps": [0.35, 0.52, 1.02], "swoosh": [0.32]},
+"ls_roll": {"len": 1.05, "loop": false, "root": [0.0, 0.929], "hit": [[0.22, 0.39, "weapon"]], "combo": [0.46, 0.78], "cancel": 0.66, "steps": [0.29, 0.84], "swoosh": [0.21]},
+"ls_art": {"len": 1.767, "loop": false, "root": [0.0, 1.142], "hit": [[0.582, 0.79, "weapon"], [1.014, 1.22, "weapon"]], "combo": [1.332, 1.632], "cancel": 1.392, "hyper": [0.362, 1.22], "steps": [0.661, 1.067, 1.573], "swoosh": [0.604, 1.046], "fx": [{"t": 0.275, "id": "ignite"}]},
+"ls_guard": {"len": 2.4, "loop": true, "root": [0.0, 0.0]},
+"ls_guard_hit": {"len": 0.467, "loop": false, "root": [0.0, 0.0], "cancel": 0.22, "after": ["ls_guard", 0]},
+"guard_break": {"len": 1.45, "loop": false, "root": [0.0, -0.62], "cancel": 1.12, "steps": [0.24, 0.44, 1.06], "fx": [{"t": 0.04, "id": "guard_break"}], "after": ["ls_guard", 0]},
+"ls_parry": {"len": 0.7, "loop": false, "root": [0.0, 0.0], "parry": [0.08, 0.26], "cancel": 0.48, "steps": [0.14, 0.6], "swoosh": [0.09], "fx": [{"t": 0.16, "id": "parry"}]},
+"parried": {"len": 1.8, "loop": false, "root": [0.0, -0.24], "open": [0.16, 1.45], "steps": [0.25, 0.5, 1.52]},
+"riposte": {"len": 2.0, "loop": false, "root": [0.0, 0.08], "hit": [[0.33, 0.44, "crit"]], "sync": "riposted", "dist": 0.95, "iframes": [0, 2.0], "steps": [0.26, 1.52], "fx": [{"t": 0.36, "id": "impale"}, {"t": 0.68, "id": "twist"}, {"t": 1.2, "id": "kick"}, {"t": 1.5, "id": "flick"}], "swoosh": [0.31, 1.46], "cancel": 1.8},
+"riposted": {"len": 2.0, "loop": false, "root": [0.0, -1.25], "sync": "riposte", "ends": "lying_back", "fx": [{"t": 0.36, "id": "impale"}, {"t": 1.62, "id": "body_fall"}], "after": ["parried", 0.6]},
+"backstab": {"len": 2.0, "loop": false, "root": [0.0, 0.14], "hit": [[0.33, 0.44, "crit"]], "sync": "backstabbed", "dist": 0.8, "iframes": [0, 2.0], "steps": [0.26, 1.54], "fx": [{"t": 0.36, "id": "impale"}, {"t": 0.56, "id": "twist"}, {"t": 1.12, "id": "tear_out"}, {"t": 1.4, "id": "flick"}], "swoosh": [0.31, 1.38], "cancel": 1.72},
+"backstabbed": {"len": 2.0, "loop": false, "root": [0.0, 1.17], "sync": "backstab", "ends": "lying_front", "fx": [{"t": 0.36, "id": "impale"}, {"t": 1.48, "id": "knees"}, {"t": 1.8, "id": "body_fall"}]},
+"getup_front": {"len": 1.9, "loop": false, "root": [0.0, -0.55], "steps": [1.02, 1.44], "cancel": 1.55, "after": ["backstabbed", 2.0]}
+}

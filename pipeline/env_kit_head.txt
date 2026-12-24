@@ -1,0 +1,62 @@
+# World kit (game/env, game/tex)
+
+@N@ pieces, @MB@ MB on disk. Everything is metric glTF, +Y up, **front faces +Z**, pivot at the base centre unless the table says otherwise. Regenerate with the scripts in `pipeline/env_*.py`; do not edit the GLBs by hand.
+
+Test renders of assembled scenes: `docs/env_vig_nave.jpg`, `docs/env_vig_grave.jpg`, `docs/env_vig_front.jpg`, `docs/env_vig_bridge.jpg` (Godot 4.8, Forward+, test lighting). Texture overviews: `docs/env_textures.jpg` (left lit, right albedo), `docs/env_fx.jpg`. The exact placements are in `pipeline/env_vig.py` and are a good starting point for the level.
+
+## Use in Godot
+
+- `load("res://env/<piece>.glb").instantiate()`. The `.import` files are part of the kit: they bind every mesh to the shared materials in `res://env/mat/<material>.tres`, switch on automatic LODs and set VRAM compression for the textures. If a piece shows up with a plain grey or untextured material, its `.import` file got lost: run `python pipeline/env_godot.py` and reimport.
+- **Collision** is in the files (`-convcolonly` / `-colonly` children, imported as `StaticBody3D`). Stairs carry a ramp hull so that the character does not judder on the treads. For "none" in the tables, use the primitive given there. Godot puts the bodies on physics layer 1 (world).
+- **Moving parts** have their own node with the pivot on the axis, and their collision body is a child of that node:
+  - `gate_iron_l` / `gate_iron_r`, `door_castle_l` / `door_castle_r`: rotate about Y. To swing both leaves away from the viewer at +Z use `l.rotation.y = +a`, `r.rotation.y = -a`, a up to 1.9 rad.
+  - `lever_handle` and `winch_wheel`: rotate about X. `coffin_lid`: free. `portcullis`: move the whole piece up.
+  - `banner_cloth`: moved by the shader, no code needed.
+- **Markers** `fx_flame`, `fx_flame_0..n`, `fx_ember` are empty `Node3D`s at wicks and coal beds: put lights and particles there.
+- **Grass** (`grass_a` to `grass_d`, 110 to 300 tris): take the mesh of the only `MeshInstance3D`, put it in a `MultiMesh`, no shadow casting. Set `pusher` (player position, radius in w) on `mat/grassblade.tres` to bend it around the player.
+- **Statues** have no plinth: put `pedestal` (1.21 m) under them if wanted.
+
+## Lighting notes from the tests
+
+- Walls are 16 m and the towers up to 76 m high. With the default `directional_shadow_pancake_size` (20) the first shadow split loses these casters and the ground near the camera lights up along a straight line. Use 150, with `directional_shadow_blend_splits = true`.
+- Twigs, railings and tracery need MSAA 2x or TAA. Trees, grass, fences, chains, banners and gates are imported without LODs because the automatic simplifier breaks thin shapes.
+- Pieces are dark and matt by design (albedo .2 to .35). Judge them with a moon light of 1 to 1.5 and volumetric fog, not with an unlit preview.
+
+## Materials (`res://env/mat/*.tres`)
+
+| Shader | Used by | Parameters worth changing |
+|---|---|---|
+| `kit.gdshader` | all solid pieces | `ash` 0..1 (ash on up-facing parts, world space), `ash_color`, `wet` 0..1 (darker and glossy, for the arena rim), `wear` (bright chipped edges), `macro_strength` (large tone variation), `tint` |
+| `ground.gdshader` (`ground.tres`) | terrain meshes | vertex colour r = ash, g = cobble path, b = wet mud, rest = soil; world-planar, needs no UVs; `puddles`, `blend_sharp`, `tile_m` |
+| `banner.gdshader` (`banner.tres`, `banner_b.tres`) | `banner_cloth` | `wind`, `speed`; `banner_b` is the black and silver variant, set it as surface override |
+| `foliage.gdshader` (`grassblade.tres`) | grass | `wind`, `wind_dir`, `pusher`, `tint` |
+| `glass.gdshader` (`glass.tres`) | leaded glass | `glow`, `glow_color` (light behind the panes) |
+| `ember.gdshader` (`ember.tres`) | coal beds, shrine core | `heat` 0..1 (0 = burnt out), `energy` |
+
+Materials are shared. To change one instance only, duplicate the material and use `set_surface_override_material`. Vertex colour: rgb = baked AO times grime, a = edge wear (grass: a = bend weight).
+
+## Texture sets (`res://tex/<name>_{d,n,orm}.jpg`, 2K, normals OpenGL, ORM = AO / roughness / metal)
+
+Size of one repeat in metres: wall 2.4, block 2.2, rubble 2.5, stone 2, trim 2, slab 4, flag 2.4, cobble 2.4, cliff 4, mud 2, soil 3, ash 2, grass 2, iron 1, wood 2, plank 2, bark 1, roof 3, cloth 1, glass 1, coal 0.8.
+Height maps `<name>_h.jpg` (1K): wall, block, rubble, flag, cobble, cliff, mud, soil, ash, grass, slab. `trim` is a 2 x 2 m sheet of horizontal bands (from the top: blind arcade .5, quatrefoils .25, leaves .25, dog-tooth .125, runes .125, roll .25, quoins .25, diaper .25 m). `cloth` is neutral grey, meant to be tinted. `glass_d` and `banner_d` are PNG with alpha.
+Textures that belong to one prop are in `res://env/tex/`.
+
+| Utility texture | Content |
+|---|---|
+| `fire_8x8.png` | looping flame, 64 frames, straight alpha, flame base near the lower edge of the cell; add or blend, 24 to 30 fps |
+| `smoke_8x8.png` | dust burst, 64 frames, not looping, grey lit from the upper left, straight alpha |
+| `embers_4x4.png`, `ashflakes_4x4.png` | 16 random sprites each |
+| `p_soft.png`, `p_glow.png`, `p_spark.png`, `p_ring.png` | soft dot, star glow, stretched spark, shock ring |
+| `slash.png` | sword trail: U = along the trail (bright end = blade), V = root to tip (bright edge) |
+| `noise_rgba.png` | tiling, four independent noises | 
+| `smoke_tile.jpg`, `caustic.jpg`, `streaks.jpg` | tiling cloud noise, water caustic, rain streaks |
+| `ash_mask.jpg`, `macro.jpg` | tiling masks used by the shaders |
+| `d_crack.png` + `_n.png` + `_e.jpg`, `d_blood.png` + `_n.jpg`, `d_ash.png`, `d_scorch.png` | decals; `d_crack_e` is a glow mask for ember cracks |
+
+## Assembly recipes
+
+- **Nave**: columns every 8 m at x = +-9, `cath_arcade` between them turned by 90 degrees, wall bays every 8 m at x = +-16 (front to the centre), `buttress_fly` outside at x = +-17.2 on the bay joints, front away from the church. For the 44 m arena move the walls to x = +-22 and drop the arcades.
+- **West front** (tested): `front_center` (0, 0, 0), `front_tower_l` (-16.2, 0, -6.5), `front_tower_r` (16.2, 0, -6.5), `portal_main` (0, 0, 2.6), two `stair_8` (+-4, -2, 8.2), `stair_cheek` (+-8.6, -2, 8.6). Fog gate plane: 5.6 x 10 m at z = 2.6.
+- **Bridge**: `bridge_span` every 12 m along X, `bridge_pier` on the joints, `balustrade` every 4 m at z = +-2.75, `post_lantern` at the heads (z = +-2.9), `bridge_ruin` for a torn end.
+- **Ramparts**: `ramp_wall` every 8 m, walkway at y = 5; two flights (`stair_4` + `stair_2`, rise 2 + 3) add up to that height (not test-assembled). `gate_iron` hangs in `ramp_gate` without offset (tested, leaves opened to 1.2 rad).
+- **Terrain**: any mesh with `mat/ground.tres` and vertex colours. Sink rocks and cliffs a little more on slopes.

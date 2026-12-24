@@ -1,0 +1,13 @@
+{
+ "idle": {"len": 6.0, "loop": true, "root": [0.0, 0.0]},
+ "move": {"len": 2.4, "loop": true, "root": [0.0, 0.0], "speed": 2.2, "dir": [0, 1]},
+ "cast": {"len": 1.8, "loop": false, "root": [0.0, 0.0], "cancel": 1.5, "fx": [{"t": 0.3, "id": "gather"}, {"t": 1.16, "id": "bolt"}], "track": [[0, 1.06, 240]], "swoosh": [1.1]},
+ "cast_rain": {"len": 2.6, "loop": false, "root": [0.0, 0.0], "cancel": 2.25, "fx": [{"t": 0.92, "id": "rain_call"}, {"t": 1.86, "id": "rain_fall"}], "hyper": [0.85, 1.75], "track": [[0, 1.6, 120]], "swoosh": [0.74, 1.76]},
+ "blink_out": {"len": 0.5, "loop": false, "root": [0.0, 0.0], "fx": [{"t": 0.34, "id": "ash_out"}], "iframes": [0.06, 0.5], "swoosh": [0.14]},
+ "blink_in": {"len": 0.75, "loop": false, "root": [0.0, 0.0], "fx": [{"t": 0.0, "id": "ash_in"}], "iframes": [0, 0.22], "cancel": 0.55, "swoosh": [0.08]},
+ "swipe": {"len": 2.0, "loop": false, "root": [0.0, 0.9], "cancel": 1.62, "track": [[0.0, 0.9, 180]], "hit": [[1.05, 1.28, "weapon"]], "swoosh": [1.02]},
+ "hit": {"len": 0.6, "loop": false, "root": [0.0, -0.32], "cancel": 0.42},
+ "stagger": {"len": 1.6, "loop": false, "root": [0.0, -0.78], "cancel": 1.35, "fx": [{"t": 0.5, "id": "toes_drag"}]},
+ "parried": {"len": 1.8, "loop": false, "root": [-0.0, -0.64], "cancel": 1.45, "swoosh": [0.05]},
+ "death": {"len": 2.9, "loop": false, "root": [0.0, -0.06], "fx": [{"t": 0.3, "id": "ash_rise"}, {"t": 1.12, "id": "let_go"}, {"t": 1.52, "id": "body_fall"}, {"t": 1.88, "id": "staff_fall"}, {"t": 2.1, "id": "ash_dissolve"}]}
+}

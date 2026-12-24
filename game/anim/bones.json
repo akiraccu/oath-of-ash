@@ -1,0 +1,19 @@
+{
+ "idle": {"len": 4.0, "loop": true, "root": [0.0, 0.0]},
+ "walk": {"len": 1.333, "loop": true, "root": [0.0, 0.0], "speed": 1.01, "steps": [0.0, 0.667], "dir": [-0.0, 1.0]},
+ "run": {"len": 0.8, "loop": true, "root": [0.0, 0.0], "speed": 4.43, "steps": [0.0, 0.417], "dir": [-0.01, 1.0]},
+ "strafe_l": {"len": 1.333, "loop": true, "root": [0.0, 0.0], "speed": 0.53, "steps": [0.0, 0.667], "dir": [1.0, 0.09]},
+ "strafe_r": {"len": 1.333, "loop": true, "root": [0.0, 0.0], "speed": 0.53, "steps": [0.0, 0.667], "dir": [-0.99, 0.09]},
+ "walk_b": {"len": 1.2, "loop": true, "root": [0.0, 0.0], "speed": 0.82, "steps": [0.0, 0.75], "dir": [-0.0, -1.0]},
+ "a1": {"len": 2.267, "loop": false, "root": [0.0, 0.7], "steps": [1.256, 1.976], "cancel": 1.766, "track": [[0.0, 0.951, 260], [0.951, 1.167, 60]], "fx": [{"t": 1.346, "id": "spark_ground"}], "hit": [[1.15, 1.33, "weapon"]], "swoosh": [1.12]},
+ "a2": {"len": 2.067, "loop": false, "root": [0.0, 0.78], "steps": [0.579, 0.299, 1.738, 1.139], "cancel": 1.538, "track": [[0.0, 0.439, 260], [0.72, 1.0, 200]], "hit": [[0.517, 0.713, "weapon"], [1.0, 1.23, "weapon"]], "swoosh": [0.487, 0.97]},
+ "a3": {"len": 2.717, "loop": false, "root": [0.0, 2.14], "steps": [1.349, 1.562, 2.365, 2.516], "cancel": 2.164, "track": [[0.0, 0.924, 260], [0.924, 1.255, 70]], "fx": [{"t": 1.441, "id": "land_dust"}], "hit": [[1.4, 1.613, "weapon"]], "swoosh": [1.37]},
+ "guard": {"len": 2.0, "loop": true, "root": [0.0, 0.0]},
+ "guard_hit": {"len": 0.55, "loop": false, "root": [0.0, -0.16], "steps": [0.42, 0.22]},
+ "hit": {"len": 0.55, "loop": false, "root": [0.0, -0.12], "cancel": 0.42, "steps": [0.46, 0.24]},
+ "stagger": {"len": 1.15, "loop": false, "root": [0.0, -0.6], "cancel": 0.95, "steps": [0.2, 0.4, 0.84, 1.06]},
+ "parried": {"len": 1.8, "loop": false, "root": [0.0, -0.45], "cancel": 1.45, "steps": [0.5, 0.22, 1.76, 1.62]},
+ "death": {"len": 1.6, "loop": false, "root": [0.0, -0.16], "steps": [0.56, 0.2], "fx": [{"t": 0.28, "id": "strings_cut"}, {"t": 0.64, "id": "bones_clatter"}]},
+ "rise": {"len": 2.35, "loop": false, "root": [0.0, 0.0], "fx": [{"t": 0.05, "id": "bones_rattle"}, {"t": 0.66, "id": "assemble"}, {"t": 1.72, "id": "head_snap"}], "cancel": 2.05, "steps": [0.95, 1.1]},
+ "alert": {"len": 1.45, "loop": false, "root": [0.0, 0.0], "fx": [{"t": 0.1, "id": "head_snap"}, {"t": 0.58, "id": "shield_rap"}, {"t": 0.84, "id": "shield_rap"}], "cancel": 1.1}
+}
